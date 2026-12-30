@@ -1,5 +1,5 @@
 """Uygulamayı sanal telefonda ilk kez kuran biri gibi gezer, her ekranın görüntüsünü alır."""
-import re, subprocess, sys, time
+import html, re, subprocess, sys, time
 from pathlib import Path
 
 PAKET = "app.dizarkadasim"
@@ -27,8 +27,8 @@ def agac():
 
 def bul(metin, x):
     for d in re.findall(r"<node [^>]*>", x):
-        m = re.search(r' text="([^"]*)"', d)
-        if m and metin.lower() in m[1].replace("&quot;", '"').replace("&#39;", "'").lower():
+        m = re.search(r""" text=("[^"]*"|'[^']*')""", d)
+        if m and metin.lower() in html.unescape(m[1][1:-1]).lower():
             return [int(n) for n in re.findall(r"\d+", re.search(r'bounds="([^"]*)"', d)[1])]
 
 

@@ -39,6 +39,7 @@ class AnaEkran : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        @Suppress("DEPRECATION") window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         i = Depo.icerik(this); ses = Ses(this)
         kanallar(this); Hatirlatici.kur(this)
         ac(intent)
