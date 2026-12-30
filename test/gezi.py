@@ -104,7 +104,7 @@ for n, (ad, cevap) in enumerate(sonraki):
     bas(cevap)
     if n == 1: cek("agri-karsilik")
     bas("SIRADAKİ", "BİTİR")
-gorunur("Bu hafta 1 / 3"); cek("bitti"); bas("Tamam"); gorunur("hareketin tamam"); cek("ana-bitmis")
+gorunur("Bu hafta 1 / 3"); cek("bitti"); bas("=Tamam"); gorunur("hareketin tamam"); cek("ana-bitmis")
 bas("Bütün hareketleri"); gorunur("Bu listeyi"); cek("liste"); bas("GERİ")
 adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "17"); time.sleep(1)
 adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); cek("bildirim-17"); adb("shell", "cmd", "statusbar", "collapse"); time.sleep(1)
