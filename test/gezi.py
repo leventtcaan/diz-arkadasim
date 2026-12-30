@@ -21,27 +21,33 @@ def cek(ad):
 
 
 def agac():
+    adb("shell", "rm", "-f", "/sdcard/u.xml")
     adb("shell", "uiautomator", "dump", "/sdcard/u.xml")
     return adb("shell", "cat", "/sdcard/u.xml")
 
 
 def bul(metin, x):
+    """Metni içeren düğümün yeri; başındaki = tam eşleşme ister."""
     for d in re.findall(r"<node [^>]*>", x):
         m = re.search(r""" text=("[^"]*"|'[^']*')""", d)
-        if m and metin.lower() in html.unescape(m[1][1:-1]).lower():
+        y = html.unescape(m[1][1:-1]).lower() if m else ""
+        if y and (y == metin[1:].lower() if metin.startswith("=") else metin.lower() in y):
             return [int(n) for n in re.findall(r"\d+", re.search(r'bounds="([^"]*)"', d)[1])]
 
 
 def bas(*secenek, sure=30, gerek=True):
     son = time.time() + sure
+    tur = 0
     while time.time() < son:
-        x = agac()
+        x = agac(); tur += 1
         for m in secenek:
             k = bul(m, x)
             if k and k[3] > k[1]:
                 adb("shell", "input", "tap", str((k[0] + k[2]) // 2), str((k[1] + k[3]) // 2))
                 time.sleep(1.2)
                 return m
+        if gerek and tur % 3 == 0:
+            adb("shell", "input", "swipe", "500", "1200", "500", "700", "300")
         time.sleep(0.5)
     if gerek:
         cek("HATA"); print(agac()[:4000]); sys.exit(f"bulunamadı: {secenek}")
@@ -69,9 +75,9 @@ adb("shell", "am", "start", "-W", "-n", f"{PAKET}/.AnaEkran")
 gorunur("Tanışalım", 60); cek("kurulum-ad")
 bas("Adın"); adb("shell", "input", "text", "Deneme"); adb("shell", "input", "keyevent", "111"); time.sleep(1)
 bas("DEVAM"); gorunur("Yakının kim"); cek("kurulum-kisi"); bas("Şimdi değil")
-gorunur("Adımlarını saymam"); cek("kurulum-izin"); bas("İZİN VER"); bas("Allow", "While using"); gorunur("uyutmasın"); cek("kurulum-pil"); bas("Devam")
+gorunur("Adımlarını saymam"); cek("kurulum-izin"); bas("İZİN VER"); bas("=Allow", "=While using the app"); gorunur("uyutmasın"); cek("kurulum-pil"); bas("Devam")
 gorunur("Ana ekran kutusu"); cek("kurulum-kutu"); bas("KUTUYU EKLE"); time.sleep(2); cek("kutu-onay")
-bas("Add automatically", "Add to home", "Add", sure=12, gerek=False); time.sleep(1)
+bas("=Add automatically", "=Add to home screen", "=Add", sure=12, gerek=False); time.sleep(1)
 if not bul("Ana ekran kutusu", agac()):
     adb("shell", "am", "start", "-n", f"{PAKET}/.AnaEkran")
 bas("Devam"); time.sleep(4)
@@ -92,7 +98,8 @@ for n, (ad, cevap) in enumerate(sonraki):
     bas("SIRADAKİ", "BİTİR")
 gorunur("Bu hafta 1 / 3"); cek("bitti"); bas("Tamam"); gorunur("hareketin tamam"); cek("ana-bitmis")
 bas("Bütün hareketleri"); gorunur("Bu listeyi"); cek("liste"); bas("GERİ")
-adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "17")
+adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "17"); time.sleep(1)
+adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); cek("bildirim-17"); adb("shell", "cmd", "statusbar", "collapse"); time.sleep(1)
 adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "21"); time.sleep(2)
 adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); cek("bildirimler")
 gorunur("Günün özeti"); adb("shell", "cmd", "statusbar", "collapse")
