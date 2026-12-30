@@ -93,20 +93,29 @@ bas("DUR, AĞRIDI"); gorunur("Ne oldu"); cek("durduk"); bas("Kasım"); gorunur("
 bas("Bitirdim"); gorunur("Isındın"); cek("soru"); bas("Bir şey hissetmedim"); gorunur("Normal. Isınma"); cek("karsilik"); bas("SIRADAKİ")
 sonraki = [("GOGUS", "Göğsümün"), ("DIZ", "Dizimin içi"), ("KALK", "Bacaklarım"), ("YANA", "Kalçamın"), ("DUVAR", "Yoruldular"), ("PARMAK", "Yandı"), ("GOVDE", "Açıldı"), ("BALDIR", "Tatlı")]
 for n, (ad, cevap) in enumerate(sonraki):
-    bas("YERİMİ"); time.sleep(3.5); cek(ad.lower()); bas("Bitirdim"); bas(cevap)
+    bas("YERİMİ"); time.sleep(3.5); cek(ad.lower())
+    if ad == "KALK":  # sayım elle geçilmeden sonuna kadar gitmeli
+        time.sleep(6); cek("kalk-orta"); gorunur("Kalkarken nasıldı", 120)
+    elif ad == "YANA":  # araya telefon girerse aynı harekete dönmeli
+        adb("shell", "input", "keyevent", "3"); time.sleep(2)
+        adb("shell", "am", "start", "-n", f"{PAKET}/.AnaEkran"); gorunur("5 / 9"); bas("YERİMİ"); time.sleep(2); bas("Bitirdim")
+    else:
+        bas("Bitirdim")
+    bas(cevap)
     if n == 1: cek("agri-karsilik")
     bas("SIRADAKİ", "BİTİR")
 gorunur("Bu hafta 1 / 3"); cek("bitti"); bas("Tamam"); gorunur("hareketin tamam"); cek("ana-bitmis")
 bas("Bütün hareketleri"); gorunur("Bu listeyi"); cek("liste"); bas("GERİ")
 adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "17"); time.sleep(1)
 adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); cek("bildirim-17"); adb("shell", "cmd", "statusbar", "collapse"); time.sleep(1)
-adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "21"); time.sleep(2)
-adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); cek("bildirimler")
-gorunur("Günün özeti"); adb("shell", "cmd", "statusbar", "collapse")
+bildirim = adb("shell", "dumpsys", "notification", "--noredact")
+assert "adım kaldı" in bildirim and "0 adım" in bildirim, "bildirimler yok"
 alarm = adb("shell", "dumpsys", "alarm")
 assert alarm.count(PAKET) >= 5, "hatırlatma alarmları kurulmamış"
 servis = adb("shell", "dumpsys", "activity", "services", PAKET)
 assert "AdimServisi" in servis and "isForeground=true" in servis, servis
 adb("shell", "input", "keyevent", "3"); time.sleep(2); cek("ana-ekran-kutu")
 adb("shell", "am", "force-stop", PAKET); adb("shell", "am", "start", "-W", "-n", f"{PAKET}/.AnaEkran"); gorunur("hareketin tamam")
-cokme(); print("gezi tamam:", no, "ekran")
+cokme()
+print("SES", [s for s in adb("logcat", "-d").splitlines() if "TextToSpeech" in s or "tts" in s.lower()][-6:])
+print("gezi tamam:", no, "ekran")

@@ -73,7 +73,8 @@ class MantikTest {
         val durdu = kurulu.copy(durdu = true)
         for (s in HATIRLATMA_SAATLERI) { assertNull(hatirlatma(i, yapti, s, pzt)); assertNull(hatirlatma(i, durdu, s, pzt)) }
         assertEquals("Anne, 2.000 adım kaldı", hatirlatma(i, yapti.copy(adim = 4000), 17, pzt)!!.first)
-        assertNotNull(hatirlatma(i, durdu, OZET_SAATI, pzt))
+        assertNull(hatirlatma(i, durdu, OZET_SAATI, pzt))
+        assertNotNull(hatirlatma(i, durdu.copy(telefon = "0532 000 00 00"), OZET_SAATI, pzt))
         assertNull(hatirlatma(i, Durum(), 11, pzt))
     }
 

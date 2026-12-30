@@ -165,15 +165,15 @@
     {"t":"Acıdı","s":"agri","c":"Bir dahakine adımını küçülteceğiz."}]}
  ],
  "karsilama": [
-  "Bugün ilk günün {ad}. Kaslarını hiç hissetmeyebilirsin, bu yanlış yaptığın anlamına gelmez. Bugünkü işimiz hareketleri tanımak.",
+  "Bugün ilk günün, {ad}. Kaslarını hiç hissetmeyebilirsin, bu yanlış yaptığın anlamına gelmez. Bugünkü işimiz hareketleri tanımak.",
   "{ad}, bacaklarında tatlı bir sızı varsa korkma, kasın alışıyor. Bir iki günde geçer. Eklemin değil kasın sızlıyorsa yolundayız.",
-  "Üçüncü seferin {ad}. Artık nerede ne hissedeceğini biliyorsun. Bugün inerken yavaşlamaya dikkat edelim.",
-  "Hoş geldin {ad}. Ağrın hemen azalmadıysa üzülme, çoğu kişide birkaç hafta sürer. Sen devam ettikçe birikiyor.",
+  "Üçüncü seferin, {ad}. Artık nerede ne hissedeceğini biliyorsun. Bugün inerken yavaşlamaya dikkat edelim.",
+  "Hoş geldin, {ad}. Ağrın hemen azalmadıysa üzülme, çoğu kişide birkaç hafta sürer. Sen devam ettikçe birikiyor.",
   "{ad}, bugün nefesine dikkat edelim. Zorlandığın anda nefes ver, sakın tutma.",
-  "Hoş geldin {ad}. Koltuktan kalkmak sana daha kolay gelmeye başladı mı? İlk oralarda fark edersin."
+  "Hoş geldin, {ad}. Koltuktan kalkmak sana daha kolay gelmeye başladı mı? İlk oralarda fark edersin."
  ],
- "donus": "Hoş geldin {ad}. Ara vermişsin, olur. Bugün sayıları azalttım, kaldığın yere yavaşça döneceğiz.",
- "bitis": ["Eline sağlık {ad}. Bir bardak su iç.","Aferin değil, teşekkürler {ad}. Kendine iyi baktın.","Bugün de yaptın {ad}. Yarın hafif sızlarsan normal."],
+ "donus": "Hoş geldin, {ad}. Ara vermişsin, olur. Bugün sayıları azalttım, kaldığın yere yavaşça döneceğiz.",
+ "bitis": ["Eline sağlık, {ad}. Bir bardak su iç.","Tamamladın, {ad}. Bugün kendine iyi baktın.","Bugün de yaptın, {ad}. Yarın hafif sızlarsan normal."],
  "bildirim": {
   "hareket": ["Anne, 15 dakikan var mı?|Sandalyeni al, telefon anlatacak.","Anne, hareketin duruyor|Öğleden sonra bitirelim, 15 dakika.","Anne, hadi beraber yapalım|Akşama kalmasın. Dokun, başlasın.","Anne, son çağrı|Bugünü boş geçmeyelim. Az yapsan da olur."],
   "yuruyus": ["Anne, bugün yürüyüş günü|Nereye gidersen telefonu cebine koy.","Anne, {kalan} adım kaldı|Kısa bir tur yeter. Telefonu yanına al."],

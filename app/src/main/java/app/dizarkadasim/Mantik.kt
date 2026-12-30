@@ -157,7 +157,7 @@ fun hatirlatma(i: Icerik, d: Durum, saat: Int, bugun: Long): Pair<String, String
     val sira = HATIRLATMA_SAATLERI.indexOf(saat)
     val metin = when {
         d.kurulum == 0 -> null
-        saat == OZET_SAATI -> i.bildirimOzet
+        saat == OZET_SAATI -> i.bildirimOzet.takeIf { d.telefon.isNotEmpty() }
         sira < 0 || d.durdu || d.diz == Diz.COK -> null
         d.hareketGunu(bugun) && !d.bugunYapti(bugun) -> i.bildirimHareket[sira]
         d.adim >= i.adimHedefi -> null

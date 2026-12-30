@@ -36,6 +36,7 @@ class AnaEkran : Activity() {
     private var plan: List<Adimlik> = emptyList()
     private var sira = 0
     private var yapilan = 0
+    private var kesildi = false // sayarken telefon çaldı ya da uygulamadan çıkıldı
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -50,11 +51,12 @@ class AnaEkran : Activity() {
     override fun onResume() {
         super.onResume()
         AdimServisi.baslat(this)
+        if (kesildi) { kesildi = false; hazirlik() }
         if (ekran == "ana") ana()
         if (ekran == "kurulum") kurulum(kurulumSirasi)
     }
 
-    override fun onPause() { super.onPause(); calisma?.dur(); ses.sus() }
+    override fun onPause() { super.onPause(); kesildi = ekran == "seans" && calisma != null; calisma?.dur(); ses.sus() }
     override fun onDestroy() { el.removeCallbacksAndMessages(null); ses.kapat(); super.onDestroy() }
     @SuppressLint("MissingSuperCall") @Deprecated("") override fun onBackPressed() { geri?.invoke() ?: moveTaskToBack(true) }
 
@@ -338,7 +340,7 @@ class AnaEkran : Activity() {
                 addView(dugme("DUR, AĞRIDI", KIRMIZI, Color.WHITE, 20f) { dur() }, LinearLayout.LayoutParams(0, -1, 1f))
             })
         }) {
-            ekle(FrameLayout(context).apply { addView(a, -1, -1); addView(b, -1, -1) }, 6, dp(270)); ekle(sayac, 0); ekle(alt, 4)
+            ekle(FrameLayout(context).apply { addView(a, -1, -1); addView(b, -1, -1) }, 6, dp(230)); ekle(sayac, 0); ekle(alt, 4)
             ekle(dugme("Bitirdim, geç", ACIK, YAZI, 20f) { c.dur(); soru(h) }, 20)
         }
         c.basla()
