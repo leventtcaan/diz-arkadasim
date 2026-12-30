@@ -1,0 +1,62 @@
+name: derle
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  derle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: İmza anahtarı
+        if: github.event_name == 'push'
+        env: { ANAHTAR: "${{ secrets.IMZA_ANAHTARI }}" }
+        run: |
+          echo "$ANAHTAR" | base64 -d > "$RUNNER_TEMP/diz.jks"
+          echo "IMZA_DOSYASI=$RUNNER_TEMP/diz.jks" >> "$GITHUB_ENV"
+      - name: Test ve derleme
+        env: { IMZA_SIFRESI: "${{ secrets.IMZA_SIFRESI }}" }
+        run: |
+          ./gradlew --no-daemon testReleaseUnitTest assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk DizArkadasim.apk
+          "$ANDROID_HOME"/build-tools/36.0.0/apksigner verify --print-certs DizArkadasim.apk | grep SHA-256
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: DizArkadasim.apk }
+  gezi:
+    needs: derle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { api: [29, 31] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_3a
+          disable-animations: false
+          script: python3 test/gezi.py DizArkadasim.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "ekranlar-${{ matrix.api }}", path: ekranlar }
+  yayin:
+    if: github.event_name == 'push'
+    needs: gezi
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "v0.1.${{ github.run_number }}" DizArkadasim.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Diz Arkadaşım 0.1.${{ github.run_number }}" --notes "Android 8 ve üstü."
