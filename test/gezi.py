@@ -68,54 +68,82 @@ def cokme():
         print(g); sys.exit("uygulama çöktü")
 
 
+def ac():
+    adb("shell", "am", "start", "-W", "-n", f"{PAKET}/.AnaEkran")
+
+
+def kur(ad, foto):
+    """İlk açılıştan ana ekrana kadar kurulum."""
+    c = cek if foto else (lambda _: None)
+    ac(); gorunur("Tanışalım", 60); c("kurulum-ad")
+    for _ in range(4):
+        if bul("Deneme", agac()):
+            break
+        bas("Adın"); adb("shell", "input", "text", ad); time.sleep(1.5)
+    adb("shell", "input", "keyevent", "3"); time.sleep(2); ac(); gorunur("Deneme")  # araya telefon girse de ad silinmez
+    bas("=DEVAM"); gorunur("Yakının kim"); c("kurulum-kisi"); bas("Şimdi değil")
+    gorunur("Adımlarını saymam"); c("kurulum-izin"); bas("İZİN VER"); bas("=Allow", "=While using the app", sure=8, gerek=False)
+    gorunur("uyutmasın"); c("kurulum-pil"); bas("=Devam")
+    gorunur("Ana ekran kutusu"); c("kurulum-kutu")
+    if foto:
+        bas("KUTUYU EKLE"); time.sleep(2); c("kutu-onay")
+        bas("=Add automatically", "=Add to home screen", "=Add", sure=12, gerek=False); time.sleep(1); ac()
+    bas("=Devam"); gorunur("Beni duyuyor"); c("kurulum-ses"); bas("=DUYUYORUM")
+    gorunur("Son soru"); c("kurulum-onay"); bas("EVET, OLUR"); gorunur("=BAŞLA")
+
+
 adb("install", "-r", sys.argv[1], zorunlu=True)
 adb("logcat", "-c")
 adb("root"); time.sleep(3); adb("wait-for-device")
-adb("shell", "am", "start", "-W", "-n", f"{PAKET}/.AnaEkran")
-gorunur("Tanışalım", 60); cek("kurulum-ad")
-bas("Adın"); adb("shell", "input", "text", "Deneme"); adb("shell", "input", "keyevent", "111"); time.sleep(1)
-bas("DEVAM"); gorunur("Yakının kim"); cek("kurulum-kisi"); bas("Şimdi değil")
-gorunur("Adımlarını saymam"); cek("kurulum-izin"); bas("İZİN VER"); bas("=Allow", "=While using the app"); gorunur("uyutmasın"); cek("kurulum-pil"); bas("Devam")
-gorunur("Ana ekran kutusu"); cek("kurulum-kutu"); bas("KUTUYU EKLE"); time.sleep(2); cek("kutu-onay")
-bas("=Add automatically", "=Add to home screen", "=Add", sure=12, gerek=False); time.sleep(1)
-if not bul("Ana ekran kutusu", agac()):
-    adb("shell", "am", "start", "-n", f"{PAKET}/.AnaEkran")
-bas("Devam"); time.sleep(4)
-if not bul("DUYUYORUM", agac()):
-    cek("ses-yukleme"); adb("shell", "am", "start", "-n", f"{PAKET}/.AnaEkran"); time.sleep(2)
-cek("kurulum-ses"); bas("DUYUYORUM"); gorunur("Son soru"); cek("kurulum-onay"); bas("EVET, OLUR")
-gorunur("BAŞLA"); cek("ana")
-bas("BAŞLA"); gorunur("dizin bugün"); cek("diz-sorusu"); bas("İyi, her")
-gorunur("Hazır mısın"); cek("hosgeldin"); bas("HAZIRIM")
-gorunur("1 / 9"); cek("hazirlik"); bas("YERİMİ"); time.sleep(6); cek("sayim"); time.sleep(3); cek("sayim-2")
+
+# 1. tur: kurulum ve bütün seans
+kur("Deneme", True); cek("ana")
+bas("=BAŞLA"); gorunur("dizin bugün"); cek("diz-sorusu"); bas("İyi, her")
+gorunur("Hazır mısın"); gorunur("Ne zaman durmalı"); cek("hosgeldin"); bas("HAZIRIM")
+gorunur("1 / 9"); cek("hazirlik"); bas("YERİMİ"); time.sleep(9); cek("sayim")
 bas("Ne hissetmeliyim"); gorunur("Normal değil"); cek("ne-hissetmeliyim"); bas("ANLADIM")
-bas("DUR, AĞRIDI"); gorunur("Ne oldu"); cek("durduk"); bas("Kasım"); gorunur("Biraz dinlen"); cek("dinlen"); bas("DEVAM EDELİM")
-bas("Bitirdim"); gorunur("Isındın"); cek("soru"); bas("Bir şey hissetmedim"); gorunur("Normal. Isınma"); cek("karsilik"); bas("SIRADAKİ")
-sonraki = [("GOGUS", "Göğsümün"), ("DIZ", "Dizimin içi"), ("KALK", "Bacaklarım"), ("YANA", "Kalçamın"), ("DUVAR", "Yoruldular"), ("PARMAK", "Yandı"), ("GOVDE", "Açıldı"), ("BALDIR", "Tatlı")]
-for n, (ad, cevap) in enumerate(sonraki):
-    bas("YERİMİ"); time.sleep(3.5); cek(ad.lower())
-    if ad == "KALK":  # sayım elle geçilmeden sonuna kadar gitmeli
-        time.sleep(6); cek("kalk-orta"); gorunur("Kalkarken nasıldı", 120)
-    elif ad == "YANA":  # araya telefon girerse aynı harekete dönmeli
-        adb("shell", "input", "keyevent", "3"); time.sleep(2)
-        adb("shell", "am", "start", "-n", f"{PAKET}/.AnaEkran"); gorunur("5 / 9"); bas("YERİMİ"); time.sleep(2); bas("Bitirdim")
+bas("=DUR"); gorunur("Ne oldu"); cek("durduk"); bas("Kasım"); gorunur("Biraz dinlen"); cek("dinlen"); bas("DEVAM EDELİM")
+bas("Bitirdim"); gorunur("Isındın"); cek("soru"); bas("Bir şey hissetmedim"); gorunur("Normal. Isınma"); cek("karsilik")
+sonraki = [("gogus", "Göğsümün"), ("diz", "Çok zor"), ("kalk", "Bacaklarım"), ("yana", "Kalçamın"), ("duvar", "Yoruldular"), ("parmak", "Yandı"), ("govde", "Açıldı"), ("baldir", "Tatlı")]
+for n, (ad, cevap) in enumerate(sonraki, 2):
+    gorunur(f"{n} / 9", 40)  # önceki karşılıktan kendiliğinden geçmeli
+    bas("YERİMİ")
+    if ad == "kalk":  # sayım elle geçilmeden sonuna kadar gitmeli
+        time.sleep(12); cek("kalk-sayim"); gorunur("Kalkarken nasıldı", 150)
+    elif ad == "yana":  # araya telefon girerse aynı harekete dönmeli
+        time.sleep(3); adb("shell", "input", "keyevent", "3"); time.sleep(2); ac(); gorunur("5 / 9")
+        adb("shell", "am", "force-stop", PAKET); ac(); gorunur("Kaldığın yer: 5"); cek("yarim-seans"); bas("DEVAM ET"); gorunur("5 / 9"); bas("YERİMİ"); time.sleep(2); bas("Bitirdim")
     else:
-        bas("Bitirdim")
+        time.sleep(2); cek(ad); bas("Bitirdim")
     bas(cevap)
-    if n == 1: cek("agri-karsilik")
-    bas("SIRADAKİ", "BİTİR")
-gorunur("Bu hafta 1 / 3"); cek("bitti"); bas("=Tamam"); gorunur("hareketin tamam"); cek("ana-bitmis")
+    if ad == "diz":
+        gorunur("Bir dahakine 4 tekrar"); cek("zor-karsilik")
+gorunur("Bu hafta 1 / 3", 40); cek("bitti"); bas("=Tamam"); gorunur("hareketin tamam"); cek("ana-bitmis")
 bas("Bütün hareketleri"); gorunur("Bu listeyi"); cek("liste"); bas("GERİ")
-adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "17"); time.sleep(1)
-adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); cek("bildirim-17"); adb("shell", "cmd", "statusbar", "collapse"); time.sleep(1)
-bildirim = adb("shell", "dumpsys", "notification", "--noredact")
-assert "adım kaldı" in bildirim and "0 adım" in bildirim, "bildirimler yok"
-alarm = adb("shell", "dumpsys", "alarm")
-assert alarm.count(PAKET) >= 5, "hatırlatma alarmları kurulmamış"
-servis = adb("shell", "dumpsys", "activity", "services", PAKET)
-assert "AdimServisi" in servis and "isForeground=true" in servis, servis
+bas("=Ayarlar"); gorunur("Doktor onayı: var"); cek("ayarlar"); bas("GERİ")
+adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "17"); time.sleep(2)
+sensor = "step_counter" in adb("shell", "dumpsys", "sensorservice")
+print("adım sensörü:", sensor)
+if sensor:
+    bildirim = adb("shell", "dumpsys", "notification", "--noredact")
+    assert "adım kaldı" in bildirim and "0 adım" in bildirim, "bildirimler yok"
+    servis = adb("shell", "dumpsys", "activity", "services", PAKET)
+    assert "AdimServisi" in servis and "isForeground=true" in servis, servis
+assert adb("shell", "dumpsys", "alarm").count(PAKET) >= 5, "hatırlatma alarmları kurulmamış"
 adb("shell", "input", "keyevent", "3"); time.sleep(2); cek("ana-ekran-kutu")
-adb("shell", "am", "force-stop", PAKET); adb("shell", "am", "start", "-W", "-n", f"{PAKET}/.AnaEkran"); gorunur("hareketin tamam")
+
+# 2. tur: göğüs sıkışması ertesi gün de unutulmamalı
+adb("shell", "pm", "clear", PAKET); kur("Deneme", False)
+bas("=BAŞLA"); bas("İyi, her"); bas("HAZIRIM"); bas("YERİMİ"); time.sleep(3); bas("=DUR"); bas("Göğsüm, kalbim")
+gorunur("Hemen otur"); cek("acil"); bas("=Tamam"); gorunur("Önce doktorun"); cek("kilitli-ana")
+adb("shell", "settings", "put", "global", "auto_time", "0")
+yarin = int(adb("shell", "date", "+%s")) + 86400
+adb("shell", "date", f"@{yarin}"); time.sleep(2); ac(); time.sleep(2); ac()
+gorunur("Önce doktorun"); assert not bul("=BAŞLA", agac()); cek("kilitli-ertesi-gun")
+adb("shell", "am", "broadcast", "-n", f"{PAKET}/.Hatirlatici", "--ei", "saat", "11"); time.sleep(2)
+assert "dakikan var" not in adb("shell", "dumpsys", "notification", "--noredact"), "kilitliyken hatırlattı"
+bas("DOKTORUMLA"); gorunur("Doktorun ne dedi"); bas("EVET, DEVAM"); gorunur("=BAŞLA"); bas("=BAŞLA"); bas("İyi, her")
+gorunur("oturarak, hafif"); cek("kilit-sonrasi"); bas("HAZIRIM"); gorunur("1 / 5")
 cokme()
-print("SES", [s for s in adb("logcat", "-d").splitlines() if "TextToSpeech" in s or "tts" in s.lower()][-6:])
+print("SES", [s for s in adb("logcat", "-d").splitlines() if "initializing tr-tr" in s.lower()][-2:])
 print("gezi tamam:", no, "ekran")

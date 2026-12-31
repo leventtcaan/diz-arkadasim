@@ -1,182 +1,675 @@
 {
  "adimHedefi": 6000,
  "programlar": [
-  ["yuruyus","gogus","dizacma","kalkma","yanabacak","duvar","parmakucu","govde","baldir"],
-  ["yuruyus","uyluk","duzbacak","kopru","dizacma","sise","denge","gogus","baldir"],
-  ["yuruyus","govde","dizacma","kalkma","arkayabacak","kopru","duvar","parmakucu","baldir"]
+  [
+   "yuruyus",
+   "gogus",
+   "dizacma",
+   "kalkma",
+   "yanabacak",
+   "duvar",
+   "parmakucu",
+   "govde",
+   "baldir"
+  ],
+  [
+   "yuruyus",
+   "gogus",
+   "dizacma",
+   "sise",
+   "denge",
+   "baldir",
+   "uyluk",
+   "duzbacak",
+   "kopru"
+  ],
+  [
+   "yuruyus",
+   "govde",
+   "dizacma",
+   "kalkma",
+   "arkayabacak",
+   "duvar",
+   "parmakucu",
+   "baldir",
+   "kopru"
+  ]
  ],
- "hafif": ["yuruyus","gogus","dizacma","uyluk","sise","govde"],
- "oturarak": ["yuruyus","gogus","dizacma","sise","govde"],
+ "hafif": [
+  "yuruyus",
+  "gogus",
+  "dizacma",
+  "uyluk",
+  "sise",
+  "govde"
+ ],
+ "oturarak": [
+  "yuruyus",
+  "gogus",
+  "dizacma",
+  "sise",
+  "govde"
+ ],
  "hareketler": [
-  {"id":"yuruyus","ad":"Oturarak yürüyüş","sabit":10,"tut":0,"iki":false,
-   "kurulum":"Kolsuz, sağlam bir sandalyeye otur. Tekerlekli olmasın. Sırtın dik, iki ayağın yerde. Ellerinle sandalyenin kenarlarını tut.",
-   "yap":"Bir dizini yavaşça kaldır, yere bırak. Sonra öbürünü. Olduğun yerde yürür gibi.",
-   "hisset":"Bacakların ısınmaya başlar. Bir şey hissetmiyorsan da olur, bu ısınma.",
-   "dikkat":"Arkana yaslanma. Ayağını yere çarpma, yumuşak bırak.",
-   "sorun":"Dizinde ya da kasığında keskin bir batma olursa daha az kaldır.",
-   "soru":"Isındın mı?","cevaplar":[
-    {"t":"Isındım","s":"iyi","c":"Güzel. Artık vücudun hazır."},
-    {"t":"Bir şey hissetmedim","s":"hissetmedi","c":"Normal. Isınma böyle hafif olur, asıl iş şimdi başlıyor."},
-    {"t":"Dizim battı","s":"agri","c":"Söylediğin iyi oldu. Bundan sonra dizini daha az kaldıracağız."}]},
-  {"id":"gogus","ad":"Göğüs açma","sabit":5,"tut":5,"iki":false,
-   "kurulum":"Sandalyede dik otur, sırtını arkaya yaslama. Kolların iki yanında rahat dursun.",
-   "yap":"Omuzlarını geri ve aşağı çek, kollarını yana aç, göğsünü hafifçe öne ver. Orada bekle, sonra bırak.",
-   "hisset":"Göğsünün önünde hafif bir gerilme hissedersin. Ev işinde hep öne eğildiğin için orası sıkışır.",
-   "dikkat":"Belini çukurlaştırma, omuzlarını kulağına kaldırma. Nefesini tutma.",
-   "sorun":"Omzunda batma ya da koluna inen uyuşma olursa kollarını daha az aç.",
-   "soru":"Gerilmeyi nerede hissettin?","cevaplar":[
-    {"t":"Göğsümün önünde","s":"iyi","c":"Tam yeri orası. Doğru yapıyorsun."},
-    {"t":"Hiçbir yerde","s":"hissetmedi","c":"Bir dahakine omuzlarını biraz daha geri çek, o zaman gelir."},
-    {"t":"Omzum battı","s":"agri","c":"Tamam. Kollarını daha az açacağız, zorlamak yok."}]},
-  {"id":"dizacma","ad":"Sandalyede diz açma","tut":3,"iki":true,
-   "kurulum":"Sandalyede dik otur, uyluğun tamamen sandalyeye otursun. İki ayağın yerde.",
-   "yap":"Bir bacağını yavaşça öne uzat, dizini düzelt, ayak parmaklarını kendine çek. Üç saniye tut, yavaşça indir.",
-   "hisset":"Uyluğunun ön tarafı sıkışır, son tekrarlarda hafif yanar. Bu, dizini koruyan kasın çalışması. Dizinden çıtırtı gelirse ve acımıyorsa o da normal.",
-   "dikkat":"Bacağını savurma. İndirirken de yavaş ol, asıl iş orada. Gövdeni geriye atma.",
-   "sorun":"Diz kapağının altında bıçak gibi bir batma normal değil. Olursa bacağını tam düzeltme, yarıda bırak.",
-   "soru":"En çok neresi çalıştı?","cevaplar":[
-    {"t":"Uyluğumun önü","s":"iyi","c":"İşte o kas dizinin bekçisi. Güçlendikçe dizinin yükü azalır."},
-    {"t":"Çok zor geldi","s":"zor","c":"Sorun değil. Bir dahakine sayıyı azaltıyorum."},
-    {"t":"Hiçbir şey hissetmedim","s":"hissetmedi","c":"İlk günlerde olur. Yukarıda ayak parmaklarını kendine çek, o zaman hissedeceksin."},
-    {"t":"Dizimin içi battı","s":"agri","c":"Tamam. Bir dahakine daha az tekrar yapacağız, dizini de tam düzeltmeyeceksin."}]},
-  {"id":"uyluk","ad":"Uyluk sıkma","tut":5,"iki":true,
-   "kurulum":"Yatağa ya da yere, sırtüstü uzan. Bir dizini kır, ayağın yere bassın. Öbür dizinin altına rulo yapılmış bir havlu koy.",
-   "yap":"Dizinle havluyu aşağı bastır, uyluğunu sık, ayak parmaklarını kendine çek. Beş saniye tut ve bırak.",
-   "hisset":"Uyluğunun önü taş gibi sertleşir. Elini koyarsan anlarsın. Bacak neredeyse hiç oynamaz, öyle olması doğru.",
-   "dikkat":"Nefesini tutma, belini yerden kaldırma.",
-   "sorun":"Dizinin arkasında ağrı olursa havluyu incelt, daha hafif bastır.",
-   "soru":"Uyluğun sertleşti mi?","cevaplar":[
-    {"t":"Evet, sıkıldı","s":"iyi","c":"Harika. Bu hareketi dizin ağrılı olduğu gün bile yapabilirsin."},
-    {"t":"Anlayamadım","s":"hissetmedi","c":"Bir dahakine elini uyluğunun üstüne koy, sertleştiğini elinle ara."},
-    {"t":"Dizim ağrıdı","s":"agri","c":"Tamam. Havluyu incelteceğiz ve daha hafif bastıracağız."}]},
-  {"id":"kalkma","ad":"Sandalyeden kalkma","tut":0,"iki":false,
-   "kurulum":"Sandalyenin arkasını duvara daya ki kaymasın. Ön kenarına otur. Ayakların kalça genişliğinde açık, dizlerinin biraz gerisinde.",
-   "yap":"Öne eğil, topuklarına basarak yavaşça ayağa kalk. Sonra kalçanı geri vererek yavaşça otur.",
-   "hisset":"Uylukların ve kalçan çalışır, biraz nefeslenirsin. Bu normal, bütün vücudun iş yapıyor.",
-   "dikkat":"Dizlerin içe kapanmasın, ayak ucunla aynı yöne baksın. Kendini sandalyeye bırakma, yavaş in.",
-   "sorun":"Dizin batıyorsa ellerinle sandalyeden destek al ya da altına bir minder koy.",
-   "soru":"Kalkarken nasıldı?","cevaplar":[
-    {"t":"Bacaklarım çalıştı","s":"iyi","c":"Çok iyi. Merdiven ve koltuk bundan sonra sana daha kolay gelecek."},
-    {"t":"Çok zorlandım","s":"zor","c":"Bu hareket kolay değil. Altına minder koy, sayıyı da azaltıyorum."},
-    {"t":"Belim yoruldu","s":"hissetmedi","c":"Öne eğilirken belini kamburlaştırma, göğsün önde kalsın. Kalçanla it."},
-    {"t":"Dizim battı","s":"agri","c":"Tamam. Bir dahakine ellerinle destek alıp daha az yapacağız."}]},
-  {"id":"duzbacak","ad":"Düz bacak kaldırma","tut":3,"iki":true,
-   "kurulum":"Sırtüstü uzan. Bir dizin kırık, ayağın yerde. Öbür bacağın dümdüz.",
-   "yap":"Düz bacağının uyluğunu sık, dizini bükmeden bir karış kaldır. Üç saniye tut, yavaşça indir.",
-   "hisset":"Uyluğunun önü ve kasığın yorulur. Bacağın hafif titreyebilir, kas yeni çalışmaya alışıyor.",
-   "dikkat":"Belin yerden kalkmasın. Bacağını çok yükseğe kaldırma, bir karış yeter.",
-   "sorun":"Belin ağrırsa hemen indir. Bir dahakine daha alçak kaldır.",
-   "soru":"Nerende hissettin?","cevaplar":[
-    {"t":"Uyluğumda","s":"iyi","c":"Doğru yer. Dizini hiç yormadan güçlendirdin."},
-    {"t":"Bacağım çok titredi","s":"zor","c":"Titremek zayıflık değil, kasın uyanması. Sayıyı biraz azaltıyorum."},
-    {"t":"Belimde","s":"agri","c":"O zaman belin yerden kalkıyor. Bacağını daha az kaldır, karnını hafifçe içeri çek."}]},
-  {"id":"kopru","ad":"Köprü","tut":3,"iki":false,
-   "kurulum":"Sırtüstü uzan, iki dizin kırık, ayakların yerde. Kolların yanında.",
-   "yap":"Kalçanı sık, topuklarına basarak kalçanı kaldır. Üç saniye tut, yavaşça indir.",
-   "hisset":"Kalçan ve uyluğunun arkası çalışır. Güçlü kalça dizinin yükünü alır.",
-   "dikkat":"Belini yukarı çukurlaştırma, boynunu sıkma. Nefes vererek kalk.",
-   "sorun":"Belin ağrırsa daha az kaldır. Bacağının arkasına kramp girerse dur, bacağını uzat.",
-   "soru":"En çok neren çalıştı?","cevaplar":[
-    {"t":"Kalçam","s":"iyi","c":"Tam istediğimiz yer."},
-    {"t":"Bacağımın arkası","s":"iyi","c":"O da doğru. Topuklarını biraz yaklaştırırsan kalçan daha çok çalışır."},
-    {"t":"Çok zor geldi","s":"zor","c":"Tamam, sayıyı azaltıyorum. Az kaldırsan da olur."},
-    {"t":"Belim ağrıdı","s":"agri","c":"Bir dahakine yarım kaldıracağız. Önce kalçanı sık, sonra kaldır."}]},
-  {"id":"yanabacak","ad":"Yana bacak açma","tut":1,"iki":true,
-   "kurulum":"Sağlam bir sandalyenin arkasına ya da mutfak tezgâhına tutun. Dik dur.",
-   "yap":"Bir bacağını düz olarak yavaşça yana aç, sonra yavaşça indir.",
-   "hisset":"Kalçanın yan tarafı yorulur. Üstünde durduğun bacak da çalışır, bu normal.",
-   "dikkat":"Gövdeni yana yatırma. Az aç ama dik dur.",
-   "sorun":"Üstünde durduğun dizin batarsa o dizini hafifçe yumuşat, kilitleme.",
-   "soru":"Neren yoruldu?","cevaplar":[
-    {"t":"Kalçamın yanı","s":"iyi","c":"Doğru yer. Yürürken dizini dengede tutan kas bu."},
-    {"t":"Bastığım bacak","s":"iyi","c":"O da çalışıyor, normal. Tutunmaya devam et."},
-    {"t":"Dengem bozuldu","s":"zor","c":"İki elinle tutun, bacağını daha az aç. Sayıyı da azaltıyorum."},
-    {"t":"Dizim ağrıdı","s":"agri","c":"Tamam. Bir dahakine daha az yapacağız ve dizini kilitlemeyeceğiz."}]},
-  {"id":"arkayabacak","ad":"Arkaya bacak uzatma","tut":2,"iki":true,
-   "kurulum":"Sandalyenin arkasına iki elinle tutun, dik dur.",
-   "yap":"Bir bacağını düz olarak hafifçe arkaya kaldır, kalçanı sık, yavaşça indir.",
-   "hisset":"Kalçan ve uyluğunun arkası sıkışır.",
-   "dikkat":"Öne eğilme, belini çukurlaştırma. Az kaldırman yeter.",
-   "sorun":"Belin ağrırsa bacağını daha az kaldır.",
-   "soru":"Nerende hissettin?","cevaplar":[
-    {"t":"Kalçamda","s":"iyi","c":"Güzel, doğru yapıyorsun."},
-    {"t":"Hiçbir yerde","s":"hissetmedi","c":"Kaldırınca kalçanı bilerek sık, o zaman gelir."},
-    {"t":"Belimde","s":"agri","c":"Bacağını çok kaldırıyorsun. Bir dahakine bir karıştan az olsun."}]},
-  {"id":"parmakucu","ad":"Parmak ucuna yükselme","tut":1,"iki":false,
-   "kurulum":"Sandalyenin arkasına ya da tezgâha tutun, ayakların kalça genişliğinde.",
-   "yap":"İki topuğunu yavaşça kaldır, parmak ucunda yüksel, yavaşça in.",
-   "hisset":"Baldırların yanar. Yarın hafif sızlayabilir, iki güne geçer.",
-   "dikkat":"Öne düşme, topuklarını yere çarpma.",
-   "sorun":"Baldırına kramp girerse dur ve topuğunu yere bas.",
-   "soru":"Baldırların nasıl?","cevaplar":[
-    {"t":"Yandı, çalıştı","s":"iyi","c":"Güzel. Yürürken seni öne iten kas bu."},
-    {"t":"Kramp girdi","s":"zor","c":"Olur. Bir bardak su iç, topuğuna bas. Sayıyı azaltıyorum."},
-    {"t":"Ayağım ya da dizim ağrıdı","s":"agri","c":"Tamam, bir dahakine daha az yükseleceğiz."}]},
-  {"id":"duvar","ad":"Duvarda itiş","tut":0,"iki":false,
-   "kurulum":"Duvara bir kol boyu uzakta dur. Ellerini göğüs hizasında duvara koy.",
-   "yap":"Dirseklerini bük, göğsünü duvara yaklaştır. Sonra duvarı iterek geri dön.",
-   "hisset":"Kolların, göğsün ve omuzların çalışır. Poşet taşırken işine yarayacak.",
-   "dikkat":"Belini düz tut, dirseklerini gövdene yakın tut. İterken nefes ver.",
-   "sorun":"Omzun ya da bileğin batarsa duvara biraz daha yaklaş.",
-   "soru":"Kollarında ne hissettin?","cevaplar":[
-    {"t":"Yoruldular","s":"iyi","c":"Bu iyi yorgunluk. Kolların da güçleniyor."},
-    {"t":"Çok kolaydı","s":"iyi","c":"O zaman bir dahakine ayaklarını yarım adım geri al."},
-    {"t":"Çok zordu","s":"zor","c":"Duvara biraz yaklaş. Sayıyı da azaltıyorum."},
-    {"t":"Omzum ya da bileğim battı","s":"agri","c":"Tamam. Bir dahakine duvara yakın durup az yapacağız."}]},
-  {"id":"sise","ad":"Şişeyle kol bükme","tut":1,"iki":false,
-   "kurulum":"Yarım litrelik iki su şişesi al. Sandalyede dik otur, kolların yanında.",
-   "yap":"Dirseklerini büküp şişeleri omzuna getir, sonra yavaşça indir.",
-   "hisset":"Kollarının ön tarafı yorulur, son tekrarlarda hafif yanar.",
-   "dikkat":"Şişeyi savurma, dirseğin gövdende kalsın.",
-   "sorun":"Bileğin ya da dirseğin ağrırsa şişeleri bırak, boş elle yap.",
-   "soru":"Şişeler nasıl geldi?","cevaplar":[
-    {"t":"İyi, kolum çalıştı","s":"iyi","c":"Güzel. Kolların da programda, sadece dizin değil."},
-    {"t":"Ağır geldi","s":"zor","c":"Şişelerin yarısını boşalt. Sayıyı da azaltıyorum."},
-    {"t":"Dirseğim ağrıdı","s":"agri","c":"Bir dahakine boş elle yapacağız."}]},
-  {"id":"denge","ad":"Tek ayakta durma","sabit":3,"tut":8,"iki":true,
-   "kurulum":"Tezgâhın ya da sağlam bir sandalyenin önünde dur. İki elinin parmak uçlarıyla tutun.",
-   "yap":"Bir ayağını yerden az kaldır ve orada dur. Karşıda bir noktaya bak.",
-   "hisset":"Bastığın ayak bileği oynar durur. Bu dengesizlik değil, dengenin çalışması.",
-   "dikkat":"Tutunduğun yerden elini çekme. Bastığın dizin kilitli olmasın.",
-   "sorun":"Başın dönerse hemen iki ayağını bas ve otur.",
-   "soru":"Nasıl durdun?","cevaplar":[
-    {"t":"Durabildim","s":"iyi","c":"Çok iyi. Denge düşmekten korur."},
-    {"t":"Çok sallandım","s":"hissetmedi","c":"Normal, haftalar geçtikçe azalır. Tutunmaya devam et."},
-    {"t":"Dizim ağrıdı","s":"agri","c":"Tamam, bir dahakine daha kısa duracağız."}]},
-  {"id":"govde","ad":"Gövde çevirme","sabit":5,"tut":3,"iki":true,
-   "kurulum":"Sandalyede dik otur, ayakların yerde. Kollarını çapraz yapıp omuzlarını tut.",
-   "yap":"Kalçanı oynatmadan gövdeni yavaşça yana çevir, orada bekle, ortaya dön.",
-   "hisset":"Belinin yanında ve sırtında hafif bir gerilme olur.",
-   "dikkat":"Zorla çevirme, rahat gittiğin yere kadar. Nefes almaya devam et.",
-   "sorun":"Belinden bacağına inen bir ağrı olursa hemen bırak.",
-   "soru":"Sırtın nasıl?","cevaplar":[
-    {"t":"Açıldı, rahatladı","s":"iyi","c":"Güzel. Gün içinde de otururken yapabilirsin."},
-    {"t":"Bir şey hissetmedim","s":"hissetmedi","c":"Olur. Bir dahakine nefes verirken biraz daha dön."},
-    {"t":"Belim ağrıdı","s":"agri","c":"Tamam, bir dahakine daha az döneceğiz."}]},
-  {"id":"baldir","ad":"Baldır germe","sabit":2,"tut":20,"iki":true,
-   "kurulum":"Duvarın önünde dur, iki elini duvara koy.",
-   "yap":"Bir ayağını geriye at, topuğunu yere bas, dizini düz tut. Öndeki dizini bük ve öylece bekle.",
-   "hisset":"Arkadaki baldırında çekilme olur. Tatlı bir gerilme olmalı, acı değil.",
-   "dikkat":"Arkadaki topuğun yerden kalkmasın. Yaylanma, sabit dur.",
-   "sorun":"Keskin bir acı olursa arka ayağını biraz öne al.",
-   "soru":"Gerilme nasıldı?","cevaplar":[
-    {"t":"Tatlı bir çekilme","s":"iyi","c":"Tam olması gerektiği gibi."},
-    {"t":"Hiç çekilmedi","s":"hissetmedi","c":"Arka ayağını bir ayak boyu daha geri al, topuğunu bas."},
-    {"t":"Acıdı","s":"agri","c":"Bir dahakine adımını küçülteceğiz."}]}
+  {
+   "id": "yuruyus",
+   "ad": "Oturarak yürüyüş",
+   "sabit": 10,
+   "tut": 0,
+   "iki": false,
+   "kurulum": "Kolsuz, sağlam bir sandalyeye otur. Tekerlekli olmasın. Sırtın dik, iki ayağın yerde. Ellerinle sandalyenin kenarlarını tut.",
+   "yap": "Bir dizini yavaşça kaldır, yere bırak. Sonra öbürünü. Olduğun yerde yürür gibi.",
+   "hisset": "Bacakların ısınmaya başlar. Bir şey hissetmiyorsan da olur, bu ısınma.",
+   "dikkat": "Arkana yaslanma. Ayağını yere çarpma, yumuşak bırak.",
+   "sorun": "Dizinde ya da kasığında keskin bir batma olursa daha az kaldır.",
+   "soru": "Isındın mı?",
+   "cevaplar": [
+    {
+     "t": "Isındım",
+     "s": "iyi",
+     "c": "Güzel. Artık vücudun hazır."
+    },
+    {
+     "t": "Bir şey hissetmedim",
+     "s": "hissetmedi",
+     "c": "Normal. Isınma böyle hafif olur, asıl iş şimdi başlıyor."
+    },
+    {
+     "t": "Dizim battı",
+     "s": "agri",
+     "c": "Söylediğin iyi oldu. Bir dahakine dizini daha az kaldıracağız.",
+     "sonra": "Geçen sefer dizin batmıştı. Bugün ayaklarını yerden yalnız biraz kaldır.",
+     "diz": true
+    }
+   ],
+   "yer": "otur",
+   "dizYuku": false,
+   "birak": "İndir"
+  },
+  {
+   "id": "gogus",
+   "ad": "Göğüs açma",
+   "sabit": 5,
+   "tut": 5,
+   "iki": false,
+   "kurulum": "Sandalyede dik otur, sırtını arkaya yaslama. Kolların iki yanında rahat dursun.",
+   "yap": "Omuzlarını geri ve aşağı çek, kollarını yana aç, göğsünü hafifçe öne ver. Orada bekle, sonra bırak.",
+   "hisset": "Göğsünün önünde hafif bir gerilme hissedersin. Ev işinde hep öne eğildiğin için orası sıkışır.",
+   "dikkat": "Belini çukurlaştırma, omuzlarını kulağına kaldırma. Nefesini tutma.",
+   "sorun": "Omzunda batma ya da koluna inen uyuşma olursa kollarını daha az aç.",
+   "soru": "Gerilmeyi nerede hissettin?",
+   "cevaplar": [
+    {
+     "t": "Göğsümün önünde",
+     "s": "iyi",
+     "c": "Tam yeri orası. Doğru yapıyorsun."
+    },
+    {
+     "t": "Hiçbir yerde",
+     "s": "hissetmedi",
+     "c": "Bir dahakine omuzlarını biraz daha geri çek, o zaman gelir.",
+     "sonra": "Omuzlarını geçen seferden biraz daha geri çek."
+    },
+    {
+     "t": "Omzum battı",
+     "s": "agri",
+     "c": "Tamam. Kollarını daha az açacağız, zorlamak yok.",
+     "sonra": "Geçen sefer omzun batmıştı. Bugün kollarını yarım aç, omuzlarını yavaşça geri çek."
+    }
+   ],
+   "yer": "otur",
+   "dizYuku": false,
+   "birak": "Bırak"
+  },
+  {
+   "id": "dizacma",
+   "ad": "Sandalyede diz açma",
+   "tut": 3,
+   "iki": true,
+   "kurulum": "Sandalyede dik otur, uyluğun tamamen sandalyeye otursun. İki ayağın yerde.",
+   "yap": "Bir bacağını yavaşça öne uzat, dizini düzelt, ayak parmaklarını kendine çek. Üç saniye tut, yavaşça indir.",
+   "hisset": "Uyluğunun ön tarafı sıkışır, son tekrarlarda hafif yanar. Bu, dizini koruyan kasın çalışması. Dizinden çıtırtı gelirse ve acımıyorsa o da normal.",
+   "dikkat": "Bacağını savurma. İndirirken de yavaş ol, asıl iş orada. Gövdeni geriye atma.",
+   "sorun": "Diz kapağının altında bıçak gibi bir batma normal değil. Olursa bacağını tam düzeltme, yarıda bırak.",
+   "soru": "En çok neresi çalıştı?",
+   "cevaplar": [
+    {
+     "t": "Uyluğumun önü",
+     "s": "iyi",
+     "c": "İşte o kas dizinin bekçisi. Güçlendikçe dizinin yükü azalır."
+    },
+    {
+     "t": "Çok zor geldi",
+     "s": "zor",
+     "c": "Zor gelmesi normal, kas yeni çalışıyor."
+    },
+    {
+     "t": "Hiçbir şey hissetmedim",
+     "s": "hissetmedi",
+     "c": "İlk günlerde olur. Yukarıda ayak parmaklarını kendine çek, o zaman hissedeceksin.",
+     "sonra": "Yukarıda ayak parmaklarını kendine çek, kası o zaman hissedersin."
+    },
+    {
+     "t": "Dizimin içi battı",
+     "s": "agri",
+     "c": "Tamam. Bir dahakine dizini tam düzeltmeyeceksin, yarıda bırakacağız.",
+     "sonra": "Geçen sefer dizin batmıştı. Bugün bacağını yarıya kadar uzat, tam düzeltme. Biraz tut, yavaşça indir.",
+     "diz": true
+    }
+   ],
+   "yer": "otur",
+   "dizYuku": false,
+   "birak": "İndir"
+  },
+  {
+   "id": "uyluk",
+   "ad": "Uyluk sıkma",
+   "tut": 5,
+   "iki": true,
+   "kurulum": "Yatağına sırtüstü uzan. Bir dizini kır, ayağın yatağa bassın. Öbür dizinin altına rulo yapılmış bir havlu koy.",
+   "yap": "Dizinle havluyu aşağı bastır, uyluğunu sık, ayak parmaklarını kendine çek. Beş saniye tut ve bırak.",
+   "hisset": "Uyluğunun önü taş gibi sertleşir. Elini koyarsan anlarsın. Bacak neredeyse hiç oynamaz, öyle olması doğru.",
+   "dikkat": "Nefesini tutma, belini yerden kaldırma.",
+   "sorun": "Dizinin arkasında ağrı olursa havluyu incelt, daha hafif bastır.",
+   "soru": "Uyluğun sertleşti mi?",
+   "cevaplar": [
+    {
+     "t": "Evet, sıkıldı",
+     "s": "iyi",
+     "c": "Harika. Bu hareketi dizin ağrılı olduğu gün bile yapabilirsin."
+    },
+    {
+     "t": "Anlayamadım",
+     "s": "hissetmedi",
+     "c": "Bir dahakine elini uyluğunun üstüne koy, sertleştiğini elinle ara.",
+     "sonra": "Elini uyluğunun üstüne koy, sertleştiğini elinle ara."
+    },
+    {
+     "t": "Dizim ağrıdı",
+     "s": "agri",
+     "c": "Tamam. Havluyu incelteceğiz, daha hafif bastıracağız.",
+     "sonra": "Geçen sefer dizin ağrımıştı. Bugün havluyu ince yap ve hafifçe bastır, beş saniye tut, bırak.",
+     "diz": true
+    }
+   ],
+   "yer": "yat",
+   "dizYuku": false,
+   "birak": "Bırak"
+  },
+  {
+   "id": "kalkma",
+   "ad": "Sandalyeden kalkma",
+   "tut": 0,
+   "iki": false,
+   "kurulum": "Sandalyenin arkasını duvara daya ki kaymasın. Ön kenarına otur. Ayakların kalça genişliğinde açık, dizlerinin biraz gerisinde.",
+   "yap": "Öne eğil, topuklarına basarak yavaşça ayağa kalk. Sonra kalçanı geri vererek yavaşça otur.",
+   "hisset": "Uylukların ve kalçan çalışır, biraz hızlı nefes alırsın. Konuşabiliyorsan normal. Konuşamayacak kadar nefesin kesilirse dur.",
+   "dikkat": "Dizlerin içe kapanmasın, ayak ucunla aynı yöne baksın. Kendini sandalyeye bırakma, yavaş in.",
+   "sorun": "Dizin batıyorsa ellerinle sandalyeden destek al ya da altına bir minder koy.",
+   "soru": "Kalkarken nasıldı?",
+   "cevaplar": [
+    {
+     "t": "Bacaklarım çalıştı",
+     "s": "iyi",
+     "c": "Çok iyi. Merdiven ve koltuk bundan sonra sana daha kolay gelecek."
+    },
+    {
+     "t": "Çok zorlandım",
+     "s": "zor",
+     "c": "Bu hareket kolay değil. Bir dahakine altına minder koy.",
+     "sonra": "Altına bir minder koy, daha kolay kalkarsın."
+    },
+    {
+     "t": "Belim yoruldu",
+     "s": "hissetmedi",
+     "c": "Öne eğilirken belini kamburlaştırma, göğsün önde kalsın. Kalçanla it.",
+     "sonra": "Öne eğilirken göğsün önde kalsın, kalçanla it."
+    },
+    {
+     "t": "Dizim battı",
+     "s": "agri",
+     "c": "Tamam. Bir dahakine altına minder koyup ellerinle destek alacağız.",
+     "sonra": "Geçen sefer dizin batmıştı. Bugün altına minder koy, ellerinle sandalyeden iterek yavaşça kalk ve yavaşça otur.",
+     "diz": true
+    }
+   ],
+   "yer": "ayak",
+   "dizYuku": true,
+   "birak": "İndir",
+   "yukari": 2500,
+   "asagi": 3000
+  },
+  {
+   "id": "duzbacak",
+   "ad": "Düz bacak kaldırma",
+   "tut": 3,
+   "iki": true,
+   "kurulum": "Yatağına sırtüstü uzan. Bir dizin kırık, ayağın yatağa bassın. Öbür bacağın dümdüz.",
+   "yap": "Düz bacağının uyluğunu sık, dizini bükmeden bir karış kaldır. Üç saniye tut, yavaşça indir.",
+   "hisset": "Uyluğunun önü ve kasığın yorulur. Bacağın hafif titreyebilir, kas yeni çalışmaya alışıyor.",
+   "dikkat": "Belin yerden kalkmasın. Bacağını çok yükseğe kaldırma, bir karış yeter.",
+   "sorun": "Belin ağrırsa hemen indir. Bir dahakine daha alçak kaldır.",
+   "soru": "Nerende hissettin?",
+   "cevaplar": [
+    {
+     "t": "Uyluğumda",
+     "s": "iyi",
+     "c": "Doğru yer. Dizini hiç yormadan güçlendirdin."
+    },
+    {
+     "t": "Bacağım çok titredi",
+     "s": "zor",
+     "c": "Titremek zayıflık değil, kasın uyanması."
+    },
+    {
+     "t": "Belimde",
+     "s": "agri",
+     "c": "O zaman belin kalkıyor. Bir dahakine bacağını daha az kaldıracağız.",
+     "sonra": "Geçen sefer belin ağrımıştı. Bugün karnını hafifçe içeri çek, bacağını yarım karış kaldır, yavaşça indir."
+    }
+   ],
+   "yer": "yat",
+   "dizYuku": false,
+   "birak": "İndir"
+  },
+  {
+   "id": "kopru",
+   "ad": "Köprü",
+   "tut": 3,
+   "iki": false,
+   "kurulum": "Yatağına sırtüstü uzan, iki dizin kırık, ayakların yatağa bassın. Kolların yanında.",
+   "yap": "Kalçanı sık, topuklarına basarak kalçanı kaldır. Üç saniye tut, yavaşça indir.",
+   "hisset": "Kalçan ve uyluğunun arkası çalışır. Güçlü kalça dizinin yükünü alır.",
+   "dikkat": "Belini yukarı çukurlaştırma, boynunu sıkma. Nefes vererek kalk.",
+   "sorun": "Belin ağrırsa daha az kaldır. Bacağının arkasına kramp girerse dur, bacağını uzat.",
+   "soru": "En çok neren çalıştı?",
+   "cevaplar": [
+    {
+     "t": "Kalçam",
+     "s": "iyi",
+     "c": "Tam istediğimiz yer."
+    },
+    {
+     "t": "Bacağımın arkası",
+     "s": "iyi",
+     "c": "O da doğru. Topuklarını biraz yaklaştırırsan kalçan daha çok çalışır."
+    },
+    {
+     "t": "Çok zor geldi",
+     "s": "zor",
+     "c": "Tamam. Az kaldırsan da olur.",
+     "sonra": "Kalçanı az kaldırman yeter."
+    },
+    {
+     "t": "Belim ağrıdı",
+     "s": "agri",
+     "c": "Bir dahakine yarım kaldıracağız. Önce kalçanı sıkacaksın.",
+     "sonra": "Geçen sefer belin ağrımıştı. Bugün önce kalçanı sık, sonra yarım kaldır, yavaşça indir."
+    }
+   ],
+   "yer": "yat",
+   "dizYuku": false,
+   "birak": "İndir"
+  },
+  {
+   "id": "yanabacak",
+   "ad": "Yana bacak açma",
+   "tut": 1,
+   "iki": true,
+   "kurulum": "Sağlam bir sandalyenin yanında dur, resimdeki gibi bir elinle sırtına tutun. Dik dur. Sandalyeden uzak olan bacağını çalıştıracağız.",
+   "yap": "Bir bacağını düz olarak yavaşça yana aç, sonra yavaşça indir.",
+   "hisset": "Kalçanın yan tarafı yorulur. Üstünde durduğun bacak da çalışır, bu normal.",
+   "dikkat": "Gövdeni yana yatırma. Resimdeki kadar açman gerekmez, az aç ama dik dur.",
+   "sorun": "Üstünde durduğun dizin batarsa o dizini hafifçe yumuşat, kilitleme.",
+   "soru": "Neren yoruldu?",
+   "cevaplar": [
+    {
+     "t": "Kalçamın yanı",
+     "s": "iyi",
+     "c": "Doğru yer. Yürürken dizini dengede tutan kas bu."
+    },
+    {
+     "t": "Bastığım bacak",
+     "s": "iyi",
+     "c": "O da çalışıyor, normal. Tutunmaya devam et."
+    },
+    {
+     "t": "Dengem bozuldu",
+     "s": "zor",
+     "c": "Olur. Bir dahakine bacağını daha az aç.",
+     "sonra": "Bacağını az aç, gözün karşıda bir noktada olsun."
+    },
+    {
+     "t": "Dizim ağrıdı",
+     "s": "agri",
+     "c": "Tamam. Bir dahakine bastığın dizi kilitlemeyeceğiz.",
+     "sonra": "Geçen sefer dizin ağrımıştı. Bugün bastığın dizini hafif yumuşat, öbür bacağını çok az yana aç, yavaşça indir.",
+     "diz": true
+    }
+   ],
+   "yer": "ayak",
+   "dizYuku": true,
+   "birak": "İndir",
+   "aynala": true,
+   "gecis": "Güzel. Şimdi sandalyenin öbür yanına geç, öbür elinle tutun."
+  },
+  {
+   "id": "arkayabacak",
+   "ad": "Arkaya bacak uzatma",
+   "tut": 2,
+   "iki": true,
+   "kurulum": "Sandalyenin arkasına iki elinle tutun, dik dur.",
+   "yap": "Bir bacağını düz olarak hafifçe arkaya kaldır, kalçanı sık, yavaşça indir.",
+   "hisset": "Kalçan ve uyluğunun arkası sıkışır.",
+   "dikkat": "Öne eğilme, belini çukurlaştırma. Az kaldırman yeter.",
+   "sorun": "Belin ağrırsa bacağını daha az kaldır.",
+   "soru": "Nerende hissettin?",
+   "cevaplar": [
+    {
+     "t": "Kalçamda",
+     "s": "iyi",
+     "c": "Güzel, doğru yapıyorsun."
+    },
+    {
+     "t": "Hiçbir yerde",
+     "s": "hissetmedi",
+     "c": "Kaldırınca kalçanı bilerek sık, o zaman gelir.",
+     "sonra": "Kaldırınca kalçanı bilerek sık."
+    },
+    {
+     "t": "Belimde",
+     "s": "agri",
+     "c": "Bacağını fazla kaldırıyorsun. Bir dahakine daha az.",
+     "sonra": "Geçen sefer belin ağrımıştı. Bugün bacağını yarım karış geri kaldır, kalçanı sık, yavaşça indir."
+    }
+   ],
+   "yer": "ayak",
+   "dizYuku": true,
+   "birak": "İndir"
+  },
+  {
+   "id": "parmakucu",
+   "ad": "Parmak ucuna yükselme",
+   "tut": 1,
+   "iki": false,
+   "kurulum": "Sandalyenin arkasına ya da tezgâha tutun, ayakların kalça genişliğinde.",
+   "yap": "İki topuğunu yavaşça kaldır, parmak ucunda yüksel, yavaşça in.",
+   "hisset": "Baldırların yanar. Yarın hafif sızlayabilir, iki güne geçer.",
+   "dikkat": "Öne düşme, topuklarını yere çarpma.",
+   "sorun": "Baldırına kramp girerse dur ve topuğunu yere bas.",
+   "soru": "Baldırların nasıl?",
+   "cevaplar": [
+    {
+     "t": "Yandı, çalıştı",
+     "s": "iyi",
+     "c": "Güzel. Yürürken seni öne iten kas bu."
+    },
+    {
+     "t": "Kramp girdi",
+     "s": "zor",
+     "c": "Olur. Bir bardak su iç, topuğuna bas."
+    },
+    {
+     "t": "Ayağım ya da dizim ağrıdı",
+     "s": "agri",
+     "c": "Tamam, bir dahakine daha az yükseleceğiz.",
+     "sonra": "Geçen sefer ağrımıştı. Bugün topuklarını yalnız biraz kaldır, yavaşça in.",
+     "diz": true
+    }
+   ],
+   "yer": "ayak",
+   "dizYuku": true,
+   "birak": "İndir"
+  },
+  {
+   "id": "duvar",
+   "ad": "Duvarda itiş",
+   "tut": 0,
+   "iki": false,
+   "kurulum": "Duvara bir kol boyu uzakta dur. Ellerini göğüs hizasında duvara koy.",
+   "yap": "Dirseklerini bük, göğsünü duvara yaklaştır. Sonra duvarı iterek geri dön.",
+   "hisset": "Kolların, göğsün ve omuzların çalışır. Poşet taşırken işine yarayacak.",
+   "dikkat": "Belini düz tut, dirseklerini gövdene yakın tut. İterken nefes ver.",
+   "sorun": "Omzun ya da bileğin batarsa duvara biraz daha yaklaş.",
+   "soru": "Kollarında ne hissettin?",
+   "cevaplar": [
+    {
+     "t": "Yoruldular",
+     "s": "iyi",
+     "c": "Bu iyi yorgunluk. Kolların da güçleniyor."
+    },
+    {
+     "t": "Çok kolaydı",
+     "s": "iyi",
+     "c": "O zaman bir dahakine ayaklarını yarım adım geri al.",
+     "sonra": "Ayaklarını geçen seferden yarım adım geri al."
+    },
+    {
+     "t": "Çok zordu",
+     "s": "zor",
+     "c": "Bir dahakine duvara biraz yaklaş.",
+     "sonra": "Duvara geçen seferden biraz daha yakın dur."
+    },
+    {
+     "t": "Omzum ya da bileğim battı",
+     "s": "agri",
+     "c": "Tamam. Bir dahakine duvara yakın duracağız.",
+     "sonra": "Geçen sefer ağrımıştı. Bugün duvara yakın dur, dirseklerini az bük, yavaşça it."
+    }
+   ],
+   "yer": "ayak",
+   "dizYuku": false,
+   "birak": "İndir",
+   "yukari": 2300,
+   "asagi": 2700
+  },
+  {
+   "id": "sise",
+   "ad": "Şişeyle kol bükme",
+   "tut": 1,
+   "iki": false,
+   "kurulum": "Yarım litrelik iki su şişesi al. Sandalyede dik otur, kolların yanında.",
+   "yap": "Dirseklerini büküp şişeleri omzuna getir, sonra yavaşça indir.",
+   "hisset": "Kollarının ön tarafı yorulur, son tekrarlarda hafif yanar.",
+   "dikkat": "Şişeyi savurma, dirseğin gövdende kalsın.",
+   "sorun": "Bileğin ya da dirseğin ağrırsa şişeleri bırak, boş elle yap.",
+   "soru": "Şişeler nasıl geldi?",
+   "cevaplar": [
+    {
+     "t": "İyi, kolum çalıştı",
+     "s": "iyi",
+     "c": "Güzel. Kolların da programda, sadece dizin değil."
+    },
+    {
+     "t": "Ağır geldi",
+     "s": "zor",
+     "c": "Bir dahakine şişelerin yarısını boşalt.",
+     "sonra": "Şişelerin yarısını boşalt."
+    },
+    {
+     "t": "Dirseğim ağrıdı",
+     "s": "agri",
+     "c": "Bir dahakine boş elle yapacağız.",
+     "sonra": "Geçen sefer dirseğin ağrımıştı. Bugün şişeleri bırak, boş elle dirseklerini bük ve yavaşça indir."
+    }
+   ],
+   "yer": "otur",
+   "dizYuku": false,
+   "birak": "İndir"
+  },
+  {
+   "id": "denge",
+   "ad": "Tek ayakta durma",
+   "sabit": 3,
+   "tut": 8,
+   "iki": true,
+   "kurulum": "Tezgâhın ya da sağlam bir sandalyenin önünde dur. İki elinin parmak uçlarıyla tutun.",
+   "yap": "Bir ayağını yerden az kaldır ve orada dur. Karşıda bir noktaya bak.",
+   "hisset": "Bastığın ayak bileği oynar durur. Bu dengesizlik değil, dengenin çalışması.",
+   "dikkat": "Tutunduğun yerden elini çekme. Bastığın dizin kilitli olmasın.",
+   "sorun": "Başın dönerse hemen iki ayağını bas ve otur.",
+   "soru": "Nasıl durdun?",
+   "cevaplar": [
+    {
+     "t": "Durabildim",
+     "s": "iyi",
+     "c": "Çok iyi. Denge düşmekten korur."
+    },
+    {
+     "t": "Çok sallandım",
+     "s": "hissetmedi",
+     "c": "Normal, haftalar geçtikçe azalır. Tutunmaya devam et."
+    },
+    {
+     "t": "Dizim ağrıdı",
+     "s": "agri",
+     "c": "Tamam, bir dahakine daha kısa duracağız.",
+     "sonra": "Geçen sefer dizin ağrımıştı. Bugün kısa duracağız. Dizini hafif yumuşat, bir ayağını az kaldır.",
+     "diz": true
+    }
+   ],
+   "yer": "ayak",
+   "dizYuku": true,
+   "birak": "İndir"
+  },
+  {
+   "id": "govde",
+   "ad": "Gövde çevirme",
+   "sabit": 5,
+   "tut": 3,
+   "iki": true,
+   "kurulum": "Sandalyede dik otur, ayakların yerde. Kollarını çapraz yapıp omuzlarını tut.",
+   "yap": "Kalçanı oynatmadan gövdeni yavaşça yana çevir, orada bekle, ortaya dön.",
+   "hisset": "Belinin yanında ve sırtında hafif bir gerilme olur.",
+   "dikkat": "Zorla çevirme, rahat gittiğin yere kadar. Nefes almaya devam et.",
+   "sorun": "Belinden bacağına inen bir ağrı olursa hemen bırak.",
+   "soru": "Sırtın nasıl?",
+   "cevaplar": [
+    {
+     "t": "Açıldı, rahatladı",
+     "s": "iyi",
+     "c": "Güzel. Gün içinde de otururken yapabilirsin."
+    },
+    {
+     "t": "Bir şey hissetmedim",
+     "s": "hissetmedi",
+     "c": "Olur. Bir dahakine nefes verirken biraz daha dön.",
+     "sonra": "Nefes verirken biraz daha dön."
+    },
+    {
+     "t": "Belim ağrıdı",
+     "s": "agri",
+     "c": "Tamam, bir dahakine daha az döneceğiz.",
+     "sonra": "Geçen sefer belin ağrımıştı. Bugün gövdeni yarım çevir, zorlamadan ortaya dön."
+    }
+   ],
+   "yer": "otur",
+   "dizYuku": false,
+   "birak": "Ortaya dön"
+  },
+  {
+   "id": "baldir",
+   "ad": "Baldır germe",
+   "sabit": 2,
+   "tut": 20,
+   "iki": true,
+   "kurulum": "Duvarın önünde dur, iki elini duvara koy.",
+   "yap": "Bir ayağını geriye at, topuğunu yere bas, dizini düz tut. Öndeki dizini bük ve öylece bekle.",
+   "hisset": "Arkadaki baldırında çekilme olur. Tatlı bir gerilme olmalı, acı değil.",
+   "dikkat": "Arkadaki topuğun yerden kalkmasın. Yaylanma, sabit dur.",
+   "sorun": "Keskin bir acı olursa arka ayağını biraz öne al.",
+   "soru": "Gerilme nasıldı?",
+   "cevaplar": [
+    {
+     "t": "Tatlı bir çekilme",
+     "s": "iyi",
+     "c": "Tam olması gerektiği gibi."
+    },
+    {
+     "t": "Hiç çekilmedi",
+     "s": "hissetmedi",
+     "c": "Arka ayağını bir ayak boyu daha geri al, topuğunu bas.",
+     "sonra": "Arka ayağını geçen seferden biraz daha geri al."
+    },
+    {
+     "t": "Acıdı",
+     "s": "agri",
+     "c": "Bir dahakine adımını küçülteceğiz, kısa tutacağız.",
+     "sonra": "Geçen sefer acımıştı. Bugün arka ayağını yalnız yarım adım geri al, topuğunu bas ve kısa bekle."
+    }
+   ],
+   "yer": "ayak",
+   "dizYuku": false,
+   "birak": "Bırak"
+  }
  ],
  "karsilama": [
   "Bugün ilk günün, {ad}. Kaslarını hiç hissetmeyebilirsin, bu yanlış yaptığın anlamına gelmez. Bugünkü işimiz hareketleri tanımak.",
   "{ad}, bacaklarında tatlı bir sızı varsa korkma, kasın alışıyor. Bir iki günde geçer. Eklemin değil kasın sızlıyorsa yolundayız.",
   "Üçüncü seferin, {ad}. Artık nerede ne hissedeceğini biliyorsun. Bugün inerken yavaşlamaya dikkat edelim.",
-  "Hoş geldin, {ad}. Ağrın hemen azalmadıysa üzülme, çoğu kişide birkaç hafta sürer. Sen devam ettikçe birikiyor.",
+  "Hoş geldin, {ad}. Ağrın hemen azalmadıysa üzülme, haftalar, bazen aylar sürer. Sen devam ettikçe birikiyor.",
   "{ad}, bugün nefesine dikkat edelim. Zorlandığın anda nefes ver, sakın tutma.",
   "Hoş geldin, {ad}. Koltuktan kalkmak sana daha kolay gelmeye başladı mı? İlk oralarda fark edersin."
  ],
  "donus": "Hoş geldin, {ad}. Ara vermişsin, olur. Bugün sayıları azalttım, kaldığın yere yavaşça döneceğiz.",
- "bitis": ["Eline sağlık, {ad}. Bir bardak su iç.","Tamamladın, {ad}. Bugün kendine iyi baktın.","Bugün de yaptın, {ad}. Yarın hafif sızlarsan normal."],
+ "bitis": [
+  "Eline sağlık, {ad}. Bir bardak su iç.",
+  "Tamamladın, {ad}. Bugün kendine iyi baktın.",
+  "Bugün de yaptın, {ad}. Yarın hafif sızlarsan normal."
+ ],
  "bildirim": {
-  "hareket": ["Anne, 15 dakikan var mı?|Sandalyeni al, telefon anlatacak.","Anne, hareketin duruyor|Öğleden sonra bitirelim, 15 dakika.","Anne, hadi beraber yapalım|Akşama kalmasın. Dokun, başlasın.","Anne, son çağrı|Bugünü boş geçmeyelim. Az yapsan da olur."],
-  "yuruyus": ["Anne, bugün yürüyüş günü|Nereye gidersen telefonu cebine koy.","Anne, {kalan} adım kaldı|Kısa bir tur yeter. Telefonu yanına al."],
+  "hareket": [
+   "Anne, {dk} dakikan var mı?|Sandalyeni al, telefon anlatacak.",
+   "Anne, hareketin duruyor|Öğleden sonra bitirelim, {dk} dakika.",
+   "Anne, hadi beraber yapalım|Akşama kalmasın. Dokun, başlasın.",
+   "Anne, son çağrı|Bugünü boş geçmeyelim. Az yapsan da olur."
+  ],
+  "yuruyus": [
+   "Anne, bugün yürüyüş günü|Nereye gidersen telefonu cebine koy.",
+   "Anne, {kalan} adım kaldı|Bir tur at, ne kadarı olursa. Telefonu yanına al."
+  ],
   "ozet": "Günün özeti hazır|Dokun, WhatsApp'ta gönder'e bas."
- }
+ },
+ "karsilamaSonra": [
+  {
+   "seans": 6,
+   "m": [
+    "Hoş geldin, {ad}. Artık başlangıcı geçtin. Bugün inişleri yavaşlatalım, kas en çok orada çalışır.",
+    "{ad}, merdivende ya da koltuktan kalkarken bir fark var mı, bugün aklında olsun.",
+    "Hoş geldin, {ad}. Bugün nefesine dikkat edelim, zorlandığın anda nefes ver.",
+    "{ad}, hareketleri tanıyorsun artık. Bugün acele etmeden, tane tane yapalım."
+   ]
+  },
+  {
+   "seans": 14,
+   "m": [
+    "Hoş geldin, {ad}. Bir ayı geçtin, bu artık senin alışkanlığın.",
+    "{ad}, bir ay önce zor gelen bir hareketi düşün. Bugün onu yaparken farkı ara.",
+    "Hoş geldin, {ad}. Kasların güçlendikçe dizinin yükü azalıyor. Bugün duruşuna bakalım, dik ve rahat.",
+    "{ad}, bazı günler isteksiz olursun, normal. Başladıktan sonra geçer."
+   ]
+  },
+  {
+   "seans": 27,
+   "m": [
+    "Hoş geldin, {ad}. İki ayı devirdin. Artık hareketleri sen biliyorsun, ben yanında sayıyorum.",
+    "{ad}, bugün her harekette en doğru yaptığın tekrarı bul, öbürlerini ona benzet.",
+    "Hoş geldin, {ad}. Kolların ve kalçan da güçlendi, sadece dizin değil.",
+    "{ad}, bugün baldırını ve sırtını gererken acele etme, vücudun hak etti."
+   ]
+  },
+  {
+   "seans": 53,
+   "m": [
+    "Hoş geldin, {ad}. Aylardır buradasın. Bunu kendin yaptın.",
+    "{ad}, bugün de aynı saatte buluştuk. Düzenli olman her şeyden kıymetli.",
+    "Hoş geldin, {ad}. Canın hangi harekete isteksizse ona biraz daha özen gösterelim.",
+    "{ad}, dizinin iyi olduğu gün de yapıyorsun ya, işte onu iyi tutan bu."
+   ]
+  }
+ ],
+ "sarkti": "Söylediğin iyi oldu, {ad}. Ağrının ertesi güne sarkması fazla yaptığımızı gösterir. Bugün hafif hareketler yapacağız, sayıları da azalttım.",
+ "donusHafif": "Hoş geldin, {ad}. Bugün oturarak, hafif hareketlerle yumuşak bir başlangıç yapıyoruz.",
+ "durKurali": "Göğsün sıkışırsa, kalbin çarparsa, başın dönerse ya da konuşamayacak kadar nefesin kesilirse hemen DUR düğmesine bas.",
+ "kalkis": "Yataktan kalkarken önce yan dön, elinle destek alıp otur. Biraz bekle, sonra ayağa kalk."
 }

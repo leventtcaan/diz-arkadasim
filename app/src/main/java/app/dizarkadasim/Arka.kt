@@ -30,13 +30,16 @@ fun bugun() = LocalDate.now().toEpochDay()
 fun izinVar(c: Context, izin: String) = c.checkSelfPermission(izin) == PackageManager.PERMISSION_GRANTED
 fun adimIzni(c: Context) = Build.VERSION.SDK_INT < 29 || izinVar(c, Manifest.permission.ACTIVITY_RECOGNITION)
 
+fun adimSensoru(c: Context): Sensor? = c.getSystemService(SensorManager::class.java).getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
+fun adimVar(c: Context) = adimIzni(c) && adimSensoru(c) != null
+
 fun ekranAc(c: Context, ne: String, kod: Int): PendingIntent = PendingIntent.getActivity(
     c, kod, Intent(c, AnaEkran::class.java).putExtra("ne", ne).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
 )
 
 fun whatsapp(c: Context, d: Durum) = Intent(
-    Intent.ACTION_VIEW, Uri.parse("https://wa.me/${waNumarasi(d.telefon)}?text=" + Uri.encode(ozet(Depo.icerik(c), d, bugun()))),
+    Intent.ACTION_VIEW, Uri.parse("https://wa.me/${waNumarasi(d.telefon)}?text=" + Uri.encode(ozet(Depo.icerik(c), d, bugun(), adimVar(c)))),
 ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
 class AdimServisi : Service(), SensorEventListener {
@@ -46,7 +49,7 @@ class AdimServisi : Service(), SensorEventListener {
     override fun onCreate() {
         super.onCreate()
         val s = getSystemService(SensorManager::class.java)
-        s.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)?.let { s.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL, 10_000_000) }
+        adimSensoru(this)?.let { s.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL, 10_000_000) }
     }
 
     override fun onStartCommand(i: Intent?, f: Int, id: Int): Int {
@@ -75,7 +78,7 @@ class AdimServisi : Service(), SensorEventListener {
 
     companion object {
         fun baslat(c: Context) {
-            if (Depo.al(c).kurulum == 0 || !adimIzni(c)) return
+            if (Depo.al(c).kurulum == 0 || !adimVar(c)) return
             try { c.startForegroundService(Intent(c, AdimServisi::class.java)) } catch (_: Exception) { }
         }
     }
@@ -97,7 +100,7 @@ class Hatirlatici : BroadcastReceiver() {
         fun goster(c: Context, saat: Int) {
             kanallar(c)
             val d = Depo.al(c)
-            val (b, m) = hatirlatma(Depo.icerik(c), d, saat, bugun()) ?: return
+            val (b, m) = hatirlatma(Depo.icerik(c), d, saat, bugun(), adimVar(c)) ?: return
             val ne = when { saat == OZET_SAATI -> "ozet"; d.hareketGunu(bugun()) && !d.bugunYapti(bugun()) -> "basla"; else -> "ana" }
             c.getSystemService(NotificationManager::class.java).notify(2, Notification.Builder(c, "hatirlat").setSmallIcon(R.drawable.bildirim)
                 .setColor(c.getColor(R.color.yesil)).setContentTitle(b).setContentText(m).setStyle(Notification.BigTextStyle().bigText(m))
@@ -125,10 +128,10 @@ class Kutu : AppWidgetProvider() {
     companion object {
         fun tazele(c: Context) = AppWidgetManager.getInstance(c).updateAppWidget(ComponentName(c, Kutu::class.java), gorunum(c))
         private fun gorunum(c: Context): RemoteViews {
-            val d = Depo.al(c); val hedef = Depo.icerik(c).adimHedefi; val sira = d.hareketGunu(bugun()) && !d.bugunYapti(bugun())
+            val d = Depo.al(c); val hedef = Depo.icerik(c).adimHedefi; val sira = !d.kapali() && d.hareketGunu(bugun()) && !d.bugunYapti(bugun())
             return RemoteViews(c.packageName, R.layout.kutu).apply {
-                setTextViewText(R.id.adim, "${sayi(d.adim)} adım"); setProgressBar(R.id.cubuk, hedef, minOf(d.adim, hedef), false)
-                setTextViewText(R.id.dugme, if (sira) "HAREKETE BAŞLA" else "BUGÜN YÜRÜ")
+                setTextViewText(R.id.adim, if (adimVar(c)) "${sayi(d.adim)} adım" else "Diz Arkadaşım"); setProgressBar(R.id.cubuk, hedef, minOf(d.adim, hedef), false)
+                setTextViewText(R.id.dugme, when { d.kilit.isNotEmpty() -> "DOKTORUNU ARA"; d.kapali() -> "BUGÜN DİNLEN"; sira -> "HAREKETE BAŞLA"; else -> "BUGÜN YÜRÜ" })
                 setOnClickPendingIntent(R.id.dugme, ekranAc(c, if (sira) "basla" else "ana", 3)); setOnClickPendingIntent(R.id.kok, ekranAc(c, "ana", 4))
             }
         }

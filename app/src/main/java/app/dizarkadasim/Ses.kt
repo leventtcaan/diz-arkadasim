@@ -15,9 +15,12 @@ class Ses(c: Context) {
     private var sira = 0
     private var bitince: (() -> Unit)? = null
     var turkce = true; private set
+    var degisti: (() -> Unit)? = null
+    private var kapandi = false
     private val t: TextToSpeech = TextToSpeech(c.applicationContext) { s -> ana.post { kur(s == TextToSpeech.SUCCESS) } }
 
     private fun kur(oldu: Boolean) {
+        if (kapandi) return
         turkce = oldu && t.setLanguage(Locale("tr", "TR")) >= TextToSpeech.LANG_AVAILABLE
         t.setSpeechRate(0.92f)
         t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
@@ -25,12 +28,11 @@ class Ses(c: Context) {
             override fun onDone(id: String?) { ana.post { bitti(id) } }
             @Deprecated("") override fun onError(id: String?) { ana.post { bitti(id) } }
         })
-        hazir = true
+        hazir = true; degisti?.invoke()
         bekleyen?.let { soyle(it.first, it.second) }; bekleyen = null
     }
 
     private fun bitti(id: String?) { if (id == "$sira") { val b = bitince; bitince = null; b?.invoke() } }
-    fun konusuyor() = hazir && turkce && t.isSpeaking
 
     fun soyle(m: String, sonra: (() -> Unit)? = null) {
         if (!hazir) { bekleyen = m to sonra; return }
@@ -41,5 +43,5 @@ class Ses(c: Context) {
     }
 
     fun sus() { sira++; bitince = null; bekleyen = null; if (hazir) t.stop() }
-    fun kapat() { sus(); ana.removeCallbacksAndMessages(null); t.shutdown() }
+    fun kapat() { sus(); kapandi = true; degisti = null; ana.removeCallbacksAndMessages(null); t.shutdown() }
 }
